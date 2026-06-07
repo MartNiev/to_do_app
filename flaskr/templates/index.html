@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>To Do Add</title>
+		<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}" />
+		<link rel="fonts" href="{{url_for('static', filename='fonts/Handlee-Regular.ttf')}}" />
+		<link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico') }}" />
+	</head>
+	<body>
+		<div id="popWindow"></div>
+
+		<header class="mainHeader"><h2>To Do List</h2></header>
+
+		<section class="content_section">
+			<article class="notebook">
+				<div class="wireContainer">
+					<img
+						id="wire"
+						src="{{url_for('static', filename='images/notebookWire.png')}}"
+						loading="eager"
+						draggable="false"
+					/>
+				</div>
+				<article class="notebookPage">
+					<nav class="listsMenu">
+						<div class="headerAndAdd">
+							<h3 class="listsHeader">My Lists</h3>
+							<button class="addBt" onclick="addList()">
+								<img class="addImg" src="{{url_for('static', filename='icons/add.svg')}}" />
+							</button>
+						</div>
+						<div id="listNamesContainer"></div>
+					</nav>
+
+					<div id="openedTodoList">
+						<div id="welcomeMessage">
+							<h2>Welcome to To Do List</h2>
+
+							<p class="instructions">
+								Click on a list from My Lists Section or add a new to do list by clicking the
+								plus(+) button.
+							</p>
+						</div>
+					</div>
+				</article>
+			</article>
+
+			<footer></footer>
+		</section>
+
+		<!-- <nav class="userMenu"></nav> -->
+
+		<script src="{{url_for('static', filename='js/main.js')}}"></script>
+		<script src="{{url_for('static', filename='js/addList.js')}}"></script>
+		<script src="{{url_for('static', filename='js/openList.js')}}"></script>
+	</body>
+</html>

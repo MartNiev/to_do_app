@@ -1,0 +1,233 @@
+* {
+	margin: 0px;
+}
+
+body {
+	font-family: "Handlee", cursive;
+	height: 100vh;
+}
+
+.mainHeader {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 20px;
+	height: 10vh;
+}
+
+.content_section {
+	display: flex;
+	justify-content: center;
+	align-items: start;
+	height: 90vh;
+}
+
+.notebook {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.wireContainer {
+	display: flex;
+	flex-shrink: 1%;
+
+	width: 3.15%;
+	height: 80vh;
+}
+
+#wire {
+	height: 100%;
+	/* transform: translateX(-20%); */
+}
+
+.notebookPage {
+	width: 600px;
+	height: 80vh;
+	display: flex;
+	justify-content: center;
+	align-items: start;
+	border: 1px solid rgb(32, 32, 32);
+	border-radius: 2px;
+	overflow: hidden;
+	box-shadow: 0px 0px 8px -1px #212529d0;
+}
+
+.listsMenu {
+	flex: 1.4;
+	display: flex;
+	flex-direction: column;
+	justify-content: start;
+	align-items: center;
+	height: 100%;
+	border-right: 1px solid rgb(32, 32, 32);
+	padding: 20px 20px 20px 0px;
+	padding-left: 50px;
+}
+
+.headerAndAdd {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.listsHeader {
+	flex: 3;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.addBt {
+	flex: 1;
+	all: unset;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.addBt:active {
+	opacity: 80%;
+	transform: scale(85%);
+}
+
+.addImg {
+	width: 20px;
+}
+
+.listName {
+	all: unset;
+	padding: 2%;
+	width: 98%;
+	border-bottom: 1px solid rgb(165, 165, 165);
+}
+
+.listName:hover {
+	background-color: #f2f2f2;
+}
+
+.listName:active {
+	transform: scale(98%);
+}
+
+#openedTodoList {
+	flex: 3;
+	display: flex;
+	flex-direction: column;
+	justify-content: start;
+	align-items: center;
+	height: 100%;
+	padding: 20px;
+	gap: 10px;
+}
+
+#welcomeMessage {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+}
+
+.instructions {
+	font-size: 15px;
+}
+
+.listHeader {
+	text-align: center;
+}
+
+.userMenu {
+	height: 100%;
+	flex: 1;
+}
+
+#list {
+	padding: 0%;
+	width: 70%;
+}
+
+.checkbox {
+	width: 2%;
+}
+
+.removeAnimation {
+	animation: remove 0.2s ease forwards;
+}
+
+@keyframes remove {
+	from {
+		opacity: 1;
+		filter: blur(0px);
+	}
+	to {
+		opacity: 0;
+		filter: blur(1px);
+	}
+}
+
+.items.shiftAnimation {
+	animation: shift 0.22s ease forwards;
+}
+
+@keyframes shift {
+	from {
+		transform: translateY(100%);
+	}
+	to {
+		transform: translateY(0%);
+	}
+}
+
+.popUpPage {
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	background-color: #ffffffb4;
+	backdrop-filter: blur(2px);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.addMenu {
+	/* display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center; */
+	background-color: white;
+	border: 1px solid black;
+	border-radius: 4px;
+	width: 350px;
+	height: 250px;
+}
+
+#listNamesContainer {
+	width: 100%;
+}
+
+.xCloseButton {
+	all: unset;
+	width: 100%;
+	text-align: end;
+}
+
+.xCloseButton:active {
+	.xCloseImg {
+		transform: scale(88%);
+	}
+}
+
+.xCloseImg {
+	width: 30px;
+}
+
+.newListForm {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	height: 72%;
+}
