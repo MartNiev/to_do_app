@@ -7,7 +7,7 @@ if (!getStoredLists) {
 		lists: [
 			{ "Shopping List": ["Toiletries", "Phone Charger", "Clothes"] },
 			{ Bills: ["Mortgage", "Utilities", "Car", "Insurance", "Cell Phone"] },
-			{ Groceries: ["Chicken", "Beef", "Rice", "Potatoes,", "Beans"] },
+			{ Groceries: ["Chicken", "Beef", "Rice", "Potatoes", "Beans"] },
 			{ Chores: ["Pay Bills", "Mow the Loan", "Work On Project"] },
 		],
 	};
@@ -33,7 +33,7 @@ function loadLists(listObject) {
 	});
 }
 
-function createItem(itemContent) {
+function createItem(itemContent, isNewItem = false) {
 	const item = document.createElement("tr");
 	item.className = "items";
 	item.id = inc++;
@@ -47,6 +47,13 @@ function createItem(itemContent) {
 	let listInfo = JSON.parse(localStorage.getItem("currentList"));
 	let listName = listInfo.listName;
 	let listIdx = listInfo.index;
+	let allList = getStoredLists;
+
+	if (isNewItem) {
+		allList.lists[listIdx][listName].push(itemContent);
+
+		localStorage.setItem("lists", JSON.stringify(allList));
+	}
 
 	checkBox.addEventListener("click", () => {
 		item.classList.add("removeAnimation");
@@ -54,7 +61,6 @@ function createItem(itemContent) {
 			let deletedItem = item.id;
 
 			let deleteContent = item.lastChild.firstChild.textContent;
-			let allList = getStoredLists;
 			let currentList = allList.lists[listIdx][listName];
 
 			let newArray = currentList.filter((word) => word !== deleteContent);
@@ -98,7 +104,7 @@ function addToDo() {
 
 	if (!todoInput) return alert("Enter an Item");
 
-	let item = createItem(todoInput);
+	let item = createItem(todoInput, true);
 
 	const list = document.getElementById("tbody");
 	list.appendChild(item);

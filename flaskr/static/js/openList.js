@@ -12,12 +12,14 @@ function createList(listName) {
 
 	// Form
 	let form = document.createElement("form");
+	form.id = "addItem";
 	let input = document.createElement("input");
 	input.type = "text";
 	input.id = "newToDo";
 	let button = document.createElement("button");
 	button.type = "button";
-	button.onclick = "addToDo()";
+	button.setAttribute("onclick", "addToDo()");
+
 	button.textContent = "Create";
 	form.appendChild(input);
 	form.appendChild(button);
