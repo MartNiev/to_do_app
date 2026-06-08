@@ -1,3 +1,16 @@
+function closeButton(popUpClassName) {
+	let xClose = document.createElement("button");
+	xClose.className = "xCloseButton";
+	xClose.setAttribute("onclick", `closePopUp('${popUpClassName}')`);
+
+	let xCloseImg = document.createElement("img");
+	xCloseImg.className = "xCloseImg";
+	xCloseImg.src = "static/images/close.svg";
+	xClose.appendChild(xCloseImg);
+
+	return xClose;
+}
+
 function createWindow() {
 	let windowContainer = document.getElementById("popWindow");
 
@@ -10,14 +23,7 @@ function createWindow() {
 	let form = document.createElement("form");
 	form.className = "newListForm";
 
-	let xClose = document.createElement("button");
-	xClose.className = "xCloseButton";
-	xClose.setAttribute("onclick", "closePopUp()");
-
-	let xCloseImg = document.createElement("img");
-	xCloseImg.className = "xCloseImg";
-	xCloseImg.src = "static/images/close.svg";
-	xClose.appendChild(xCloseImg);
+	let xClose = closeButton("popUpPage");
 
 	let label = document.createElement("label");
 	label.htmlFor = "newListForm";
@@ -42,8 +48,8 @@ function createWindow() {
 	windowContainer.appendChild(popUpPage);
 }
 
-function closePopUp() {
-	document.getElementsByClassName("popUpPage")[0].remove();
+function closePopUp(className) {
+	document.getElementsByClassName(className)[0].remove();
 }
 
 function addList() {

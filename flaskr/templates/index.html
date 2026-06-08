@@ -27,8 +27,8 @@
 					<nav class="listsMenu">
 						<div class="headerAndAdd">
 							<h3 class="listsHeader">My Lists</h3>
-							<button class="addBt" onclick="addList()">
-								<img class="addImg" src="{{url_for('static', filename='icons/add.svg')}}" />
+							<button class="transparentBt" onclick="addList()">
+								<img class="btImg" src="{{url_for('static', filename='icons/add.svg')}}" />
 							</button>
 						</div>
 						<div id="listNamesContainer"></div>
@@ -55,5 +55,7 @@
 		<script src="{{url_for('static', filename='js/main.js')}}"></script>
 		<script src="{{url_for('static', filename='js/addList.js')}}"></script>
 		<script src="{{url_for('static', filename='js/openList.js')}}"></script>
+		<script src="{{url_for('static', filename='js/callAPI.js')}}"></script>
+		<script src="{{url_for('static', filename='js/options.js')}}"></script>
 	</body>
 </html>

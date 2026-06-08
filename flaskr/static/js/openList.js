@@ -2,13 +2,27 @@ function createList(listName) {
 	let container = document.getElementById("openedTodoList");
 
 	// Header
+
 	let header = document.createElement("header");
 	header.className = "listHeader";
 	let h2 = document.createElement("h2");
 	h2.id = "listHeaderContent";
 	h2.textContent = listName;
 
+	let optionsContainer = document.createElement("div");
+	optionsContainer.id = "optionsContainer";
+	let optionsBt = document.createElement("button");
+	optionsBt.className = "transparentBt";
+	optionsBt.setAttribute("onclick", "openOptions()");
+
+	optionsContainer.appendChild(optionsBt);
+	let buttonImage = document.createElement("img");
+	buttonImage.src = "/static/images/three-dots.svg";
+	buttonImage.className = "btImg";
+	optionsBt.appendChild(buttonImage);
+
 	header.appendChild(h2);
+	header.appendChild(optionsContainer);
 
 	// Form
 	let form = document.createElement("form");
