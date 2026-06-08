@@ -11,8 +11,14 @@ function openOptions() {
 	deleteOption.setAttribute("onclick", "deleteList()");
 	deleteOption.textContent = "Delete List";
 
+	let changeNameOption = document.createElement("button");
+	changeNameOption.type = "button";
+	changeNameOption.setAttribute("onclick", "changeName()");
+	changeNameOption.textContent = "Change List Name";
+
 	popUp.appendChild(xClose);
 	popUp.appendChild(deleteOption);
+	popUp.appendChild(changeNameOption);
 
 	container.appendChild(popUp);
 }
@@ -20,5 +26,31 @@ function openOptions() {
 function deleteList() {
 	let currentList = JSON.parse(localStorage.getItem("currentList"));
 
-	console.log(currentList);
+	let newArr = getStoredLists.lists.filter((obj) => obj.listName != currentList.listName);
+
+	let listElem = document.getElementById(currentList.listName);
+	listElem.remove();
+
+	getStoredLists.lists = newArr;
+
+	updateList(getStoredLists);
+
+	closePopUp("optionsPopUp");
+}
+
+function changeName() {
+	let currentList = JSON.parse(localStorage.getItem("currentList"));
+
+	let obj = getStoredLists.lists[currentList.index];
+
+	delete obj.listName;
+
+	obj["Other"] = obj[currentList.listName];
+	obj["listName"] = "Other";
+
+	delete obj[currentList.listName];
+
+	updateList(getStoredLists);
+
+	closePopUp("optionsPopUp");
 }

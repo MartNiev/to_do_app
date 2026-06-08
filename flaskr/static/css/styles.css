@@ -223,6 +223,21 @@ body {
 	width: 100%;
 }
 
+#listNamesContainer button {
+	animation: loadingList 0.35s ease forwards;
+}
+
+@keyframes loadingList {
+	from {
+		opacity: 0;
+		transform: translateY(-25%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0%);
+	}
+}
+
 .xCloseButton {
 	all: unset;
 	width: 100%;

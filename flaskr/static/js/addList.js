@@ -61,9 +61,9 @@ function handleSubmit() {
 
 	let newList = {};
 	newList[listName.value] = [];
+	newList["listName"] = listName.value;
 
-	let getStoredLists = JSON.parse(localStorage.getItem("lists"));
 	getStoredLists.lists.push(newList);
 
-	localStorage.setItem("lists", JSON.stringify(getStoredLists));
+	updateList(getStoredLists);
 }

@@ -1,31 +1,49 @@
 let inc = 0;
 
-let getStoredLists = JSON.parse(localStorage.getItem("lists"));
+let getStoredLists;
 
-if (!getStoredLists) {
-	let listObject = {
-		lists: [
-			{ "Shopping List": ["Toiletries", "Phone Charger", "Clothes"] },
-			{ Bills: ["Mortgage", "Utilities", "Car", "Insurance", "Cell Phone"] },
-			{ Groceries: ["Chicken", "Beef", "Rice", "Potatoes", "Beans"] },
-			{ Chores: ["Pay Bills", "Mow the Loan", "Work On Project"] },
-		],
-	};
+async function requestLists() {
+	try {
+		let response = await fetch("/api/loadLists", { method: "GET" });
+		let data = await response.json();
 
-	let storedLists = localStorage.setItem("lists", JSON.stringify(listObject));
+		if (!response.ok) throw error;
 
-	loadLists(listObject);
-} else {
-	loadLists(getStoredLists);
+		if (!getStoredLists) {
+			getStoredLists = data;
+			console.log(data);
+			loadLists(data);
+		}
+		return data;
+	} catch (error) {
+		console.log("Error", error.message);
+	}
+}
+
+requestLists();
+
+async function updateList(updateObject) {
+	try {
+		let response = await fetch("/api/updateList", {
+			method: "PUT",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(updateObject),
+		});
+
+		if (!response.ok) throw error;
+	} catch (error) {
+		console.log("Error:", error.message);
+	}
 }
 
 function loadLists(listObject) {
 	let container = document.getElementById("listNamesContainer");
 
 	listObject.lists.forEach((list) => {
-		let listName = Object.keys(list)[0];
+		let listName = list.listName;
 		let button = document.createElement("button");
 		button.className = "listName";
+		button.id = listName;
 		button.setAttribute("onclick", `openList('${listName}')`);
 		button.textContent = listName;
 
@@ -47,12 +65,11 @@ function createItem(itemContent, isNewItem = false) {
 	let listInfo = JSON.parse(localStorage.getItem("currentList"));
 	let listName = listInfo.listName;
 	let listIdx = listInfo.index;
-	let allList = getStoredLists;
 
+	// Adds new item
 	if (isNewItem) {
-		allList.lists[listIdx][listName].push(itemContent);
-
-		localStorage.setItem("lists", JSON.stringify(allList));
+		getStoredLists.lists[listIdx][listName].push(itemContent);
+		updateList(getStoredLists);
 	}
 
 	checkBox.addEventListener("click", () => {
@@ -61,19 +78,17 @@ function createItem(itemContent, isNewItem = false) {
 			let deletedItem = item.id;
 
 			let deleteContent = item.lastChild.firstChild.textContent;
-			let currentList = allList.lists[listIdx][listName];
-
+			let currentList = getStoredLists.lists[listIdx][listName];
 			let newArray = currentList.filter((word) => word !== deleteContent);
+			getStoredLists.lists[listIdx][listName] = newArray;
 
-			allList.lists[listIdx][listName] = newArray;
-
-			localStorage.setItem("lists", JSON.stringify(allList));
+			updateList(getStoredLists);
 
 			item.remove();
-
 			let table = document.getElementById("tbody");
 			let items = table.children;
 
+			// Shift Animation After Deleting
 			for (const item of items) {
 				if (item.id >= deletedItem) {
 					item.classList.add("shiftAnimation");

@@ -51,7 +51,6 @@ function createList(listName) {
 }
 
 function openList(listName) {
-	let getStoredLists = JSON.parse(localStorage.getItem("lists"));
 	let container = document.getElementById("openedTodoList").replaceChildren();
 
 	let currentList;
@@ -64,10 +63,7 @@ function openList(listName) {
 		if (list[listName]) {
 			currentList = list[listName];
 
-			localStorage.setItem(
-				"currentList",
-				JSON.stringify({ listName: Object.keys(list)[0], index: idx }),
-			);
+			localStorage.setItem("currentList", JSON.stringify({ listName: list.listName, index: idx }));
 			break;
 		}
 		idx++;
