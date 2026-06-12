@@ -69,10 +69,12 @@ function openList(listName) {
 		idx++;
 	}
 
-	for (const item of currentList) {
-		let itemElem = createItem(item);
+	if (currentList) {
+		for (const item of currentList) {
+			let itemElem = createItem(item);
 
-		const list = document.getElementById("tbody");
-		list.appendChild(itemElem);
+			const list = document.getElementById("tbody");
+			list.appendChild(itemElem);
+		}
 	}
 }
