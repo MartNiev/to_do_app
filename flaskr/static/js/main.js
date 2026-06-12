@@ -11,7 +11,7 @@ async function requestLists() {
 
 		if (!getStoredLists) {
 			getStoredLists = data;
-			console.log(data);
+			// console.log(data);
 			loadLists(data);
 		}
 		return data;

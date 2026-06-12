@@ -70,8 +70,6 @@ function createChangeInput() {
 	listHeaderContainer.replaceChild(changeContainter, listHeader);
 	changeNameInput.focus();
 
-	console.log(listHeader);
-
 	closePopUp("optionsPopUp");
 }
 
