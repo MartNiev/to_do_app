@@ -11,7 +11,8 @@ def loadLists():
         os.mkdir(os.path.join(rootDir, "lists"))
         
         with open(listFile, "w") as f:
-            f.write()
+            json.dump({	"lists": []}, f, indent=2)
+
     
     
     with open(listFile, "r") as f:
