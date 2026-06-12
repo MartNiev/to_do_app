@@ -5,12 +5,21 @@ def loadLists():
 
     listFile = os.path.join(rootDir, "lists", "list.json")
 
+    isPathExists = os.path.exists(listFile)
+
+    if isPathExists == False:
+        os.mkdir(os.path.join(rootDir, "lists"))
+        
+        with open(listFile, "w") as f:
+            f.write()
+    
+    
     with open(listFile, "r") as f:
         return f.read()
 
 def overwriteList(data):
     rootDir = os.getcwd()
-
+    
     listFile = os.path.join(rootDir, "lists", "list.json")
 
     with open(listFile, "w") as f:

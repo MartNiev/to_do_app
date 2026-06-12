@@ -10,13 +10,16 @@ async function requestLists() {
 		if (!response.ok) throw error;
 
 		if (!getStoredLists) {
-			getStoredLists = data;
-			// console.log(data);
-			loadLists(data);
+			if (!data.success) {
+				getStoredLists = data;
+				loadLists(data);
+			} else {
+				alert("No List found");
+			}
 		}
 		return data;
 	} catch (error) {
-		console.log("Error", error.message);
+		console.log("Error Occured:", error.message);
 	}
 }
 

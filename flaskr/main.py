@@ -11,6 +11,7 @@ def home():
 def loadList():
     try:
         file = loadLists()
+
         return file
     except:
         return jsonify({"success": "false"})
