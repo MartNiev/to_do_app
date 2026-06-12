@@ -230,7 +230,7 @@ body {
 @keyframes loadingList {
 	from {
 		opacity: 0;
-		transform: translateY(-25%);
+		transform: translateY(-10%);
 	}
 	to {
 		opacity: 1;

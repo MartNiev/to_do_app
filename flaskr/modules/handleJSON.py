@@ -14,7 +14,6 @@ def loadLists():
             json.dump({	"lists": []}, f, indent=2)
 
     
-    
     with open(listFile, "r") as f:
         return f.read()
 
